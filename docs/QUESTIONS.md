@@ -1,7 +1,8 @@
 # Câu hỏi nghiên cứu — đề xuất và bằng chứng
 
-> **Trạng thái: ĐỀ XUẤT, chưa chốt.** Nhóm làm xong notebook 01 (Phase 2) trước, kiểm chứng lại các số liệu ở đây, rồi mới
-> chọn 4 câu và người sở hữu ([`DECISIONS.md`](DECISIONS.md) #6). Khi chốt thì ghi vào `DECISIONS.md`, bảng Questions
+> **Trạng thái: ĐỀ XUẤT, chưa chốt.** Notebook 01 (Phase 2) đã xong ngày 2026-11-30 và đã đo lại các số liệu chung ở đây
+> (khớp; mục 3.4 của notebook nêu đúng bốn hướng Q1–Q4). Bước tiếp theo (Phase 3): chọn 4 câu và người sở hữu
+> ([`DECISIONS.md`](DECISIONS.md) #6). Khi chốt thì ghi vào `DECISIONS.md`, bảng Questions
 > trong [`README.md`](../README.md) và ma trận D1–D6 trong [`PROJECT_PLAN.md`](PROJECT_PLAN.md).
 >
 > **Nguồn gốc:** bộ câu đầu tiên được gợi ý khi brainstorm với Claude Code (2026-11-01). Ngày 2026-11-20, Claude Code
@@ -288,7 +289,7 @@ không? Ngoài độ dài, những đặc điểm nào của review, người vi
   - chỉ có review của game nằm trong CSDL của tác giả, và tác giả review là người chơi lấy bằng snowball qua danh sách bạn bè.
 - **Tỉ lệ được vote theo năm đăng:** 2010–2012: 10–17% · 2013–2018: 35–42% · 2019–2024: 29–34% · 2025: 24,5%.
   → trước 2013 khác hẳn (có thể do hệ thống review của Steam khi đó khác); review gần đây chưa đủ thời gian nhận vote.
-- **Độ dài:** trung vị 9 từ; 32,7% review ≤ 3 từ. Tỉ lệ được vote tăng từ 23,5% (≤ 3 từ) lên 65,7% (> 100 từ).
+- **Độ dài:** trung vị 9 từ; 32,5% review có 1–3 từ (notebook 01, mục 2.6). Tỉ lệ được vote tăng từ 23,5% (≤ 3 từ) lên 65,7% (> 100 từ).
 - **Độ phổ biến của game, ngược chiều:** review của game ít review được vote 55,7%; game nhiều review nhất chỉ 16,9%.
 - **Tuần cuối tháng 11 mỗi năm** (2019–2024) số review tăng gấp 4–5 lần; review tuần đó ngắn hơn (6 so với 9 từ) và
   ít được vote hơn (22,7% so với 36,1%, đo năm 2023).
@@ -340,9 +341,11 @@ số review game đó đã có **trước ngày đăng** · số review tác gi�
 
 ## 8. Việc tiếp theo
 
-- [ ] Làm xong notebook 01, rồi hai thành viên chọn giữ / sửa / thay từng câu (ghi lý do vào [`DECISIONS.md`](DECISIONS.md)).
+- [x] Làm xong notebook 01 (2026-11-30).
+- [ ] Hai thành viên chọn giữ / sửa / thay từng câu (ghi lý do vào [`DECISIONS.md`](DECISIONS.md)).
 - [ ] Chốt người sở hữu từng câu (mục 1.3).
 - [ ] Xem tab *Code* của dataset trên Kaggle, đảm bảo không trùng câu hỏi; ghi vào README mục *Related public work*.
-- [ ] Trong Phase 2, đo lại các số liệu ở trên trong notebook 01 bằng code của nhóm, đi sâu vào các cột của 4 câu.
+- [x] Trong Phase 2, đo lại các số liệu ở trên trong notebook 01 bằng code của nhóm (mục 2–3). Các số riêng của từng câu
+      (tỉ lệ mở trophy, tỉ lệ quay lại, thử mô hình nhanh) chưa đo trong notebook 01: đo lại trong notebook của câu đó.
 - [ ] Người giữ Q4 bắt đầu học scikit-learn (`Pipeline`, `GridSearchCV`, `TimeSeriesSplit`, `permutation_importance`).
 - [ ] Viết lại câu hỏi bằng lời của nhóm, cập nhật README (tiếng Anh), notebook 02/03 (mục 1–3) và ma trận trong `PROJECT_PLAN.md`.
