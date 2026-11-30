@@ -73,7 +73,7 @@ TODO: how our questions differ from the work above.
 
 | # | Question | Owner | Type | Depth criteria |
 | --- | --- | --- | --- | --- |
-| Q1 | TODO | `minhnguyen1210` | non-ML | TODO |
+| Q1 | During Steam's 2024 Winter Sale, how deep were the discounts, and how did the depth vary with game age and regular price tier? After the sale, did prices return to their pre-sale level, or did some games become more expensive? | `minhnguyen1210` | non-ML | D1, D2, D3, D4, D5, D6 |
 | Q2 | TODO | `CaoThien1402` | non-ML | TODO |
 | Q3 | TODO | `CaoThien1402` | non-ML | TODO |
 | Q4 | TODO | `minhnguyen1210` | ML | — |

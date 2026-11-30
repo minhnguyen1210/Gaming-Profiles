@@ -6,7 +6,9 @@
 >
 > **Cập nhật trạng thái lần cuối: 2026-11-30.** Phase 2 **xong**: notebook 01 hoàn chỉnh (mục 1–3, cả hai phía; PR #1–#7
 > đã merge), các quyết định đã ghi vào `DECISIONS.md` (#7–#15, cả hai đã đồng ý ngày 2026-11-30). Phase 1 còn phần README
-> (known limitations, notebook Kaggle, "how we differ"), làm cùng Phase 3. **Việc tiếp theo: Phase 3.**
+> (known limitations, notebook Kaggle, "how we differ"), làm cùng Phase 3. Phase 3: đã chốt 4 câu và người sở hữu
+> (`DECISIONS.md` #16). Phase 4: **Q1 xong** (A, notebook `02_analysis_q1.ipynb`, 2026-11-30, chờ PR); Q2, Q3 (B) và
+> Q4 (A) chưa bắt đầu.
 
 ## 1. Mục tiêu
 
@@ -61,7 +63,7 @@ cả 3 câu non-ML gộp lại ≥ 4/6 tiêu chí.
 
 | | D1 Ghép dữ liệu | D2 Reshape & thời gian | D3 Biến phái sinh | D4 Kiểm soát nhiễu | D5 Độ bất định | D6 Độ vững |
 | --- | --- | --- | --- | --- | --- | --- |
-| Q1 | | | | | | |
+| Q1 | ✅ panel giá ↔ `games` (left join, 110 game không khớp) | ✅ pivot game × 45 ngày; trước / trong / sau Winter Sale | ✅ giá thường, % giảm, tuổi game, nhóm mức giá | ✅ tuổi game xét trong từng nhóm mức giá | ✅ bootstrap CI 95 % cho mức giảm trung bình và chênh lệch cũ − mới | ✅ giá thường / giá trước sale: trung vị ↔ giá cao nhất |
 | Q2 | | | | | | |
 | Q3 | | | | | | |
 | **Tổng phủ** | | | | | | |
@@ -149,14 +151,18 @@ Việc còn lại để đóng Phase 2 (rà soát notebook 01 ngày 2026-11-26, 
 - [ ] Loại câu "không đạt": trả lời được bằng 1 `groupby`/`value_counts`/`describe` + 1 biểu đồ; chỉ mô tả 1 biến; đáp án hiển nhiên.
 - [ ] Đối chiếu với các notebook công khai: **không trùng** câu hỏi của tác giả / Kaggle.
 - [ ] Chốt 4 câu, mỗi câu có: **câu hỏi** (đủ cụ thể để trả lời bằng dữ liệu), **động lực** (ai quan tâm, giúp quyết định gì), **người sở hữu**.
-      ⏳ Đã chốt 4 câu và người sở hữu (A: Q1, Q4 · B: Q2, Q3; `DECISIONS.md` #16); còn viết câu hỏi và động lực bằng lời của nhóm.
-- [ ] Điền ma trận D1–D6 ở mục 4 của file này; đạt ≥ 2/câu và ≥ 4/6 tổng.
+      ⏳ Đã chốt 4 câu và người sở hữu (A: Q1, Q4 · B: Q2, Q3; `DECISIONS.md` #16); còn viết câu hỏi và động lực bằng lời của nhóm
+      (Q1 xong: notebook `02_analysis_q1.ipynb` mục 1–2 và bảng Questions trong README; còn Q2, Q3, Q4).
+- [ ] Điền ma trận D1–D6 ở mục 4 của file này; đạt ≥ 2/câu và ≥ 4/6 tổng. (Q1 đã điền: D1–D6; còn Q2, Q3)
 - [ ] Với câu ML: xác định trước người dùng của dự đoán, thời điểm dự đoán, cột bị loại (leakage), cách chia train/test.
 - [ ] Cập nhật bảng Questions và Question ownership trong README.
 
 ### Phase 4 — Phân tích (3.4) → mỗi người làm notebook của mình
 
 **Mỗi câu non-ML (02_analysis_qN):**
+
+Trạng thái: **Q1 ✅** đạt đủ checklist dưới đây (A, 2026-11-30: 3 hình `q1_*.png`, trả lời có số ở mục 8, thảo luận và
+hạn chế ở mục 9, chạy lại từ kernel sạch không lỗi); Q2, Q3 ⏳ (B). Các ô bên dưới đánh dấu khi cả ba câu đều đạt.
 
 - [ ] Tiền xử lý: mô tả các bước bằng Markdown trước, rồi mới code.
 - [ ] **In số dòng sau mỗi bước làm thay đổi dữ liệu** (lọc, merge, xoá) và giải thích thay đổi.
@@ -216,10 +222,10 @@ Việc còn lại để đóng Phase 2 (rà soát notebook 01 ngày 2026-11-26, 
 | Khai báo phân tích đã có + khác biệt (2) | README – Related public work | ⏳ thiếu notebook Kaggle + "how we differ" |
 | Thu thập dữ liệu (3.1) | notebook 01 – mục 1 | ✅ (PR #2, rút gọn 2026-11-28) |
 | Khám phá dữ liệu + tóm tắt (3.2) | notebook 01 – mục 2, 3 | ✅ cả hai phía (PR #1–#7, kiểm tra lại 2026-11-30) |
-| 4 câu hỏi, chủ sở hữu, động lực (3.3) | README – Questions; notebook 02/03 – mục 1, 2 | ⏳ |
-| Độ sâu D1–D6 (3.3) | notebook 02 – mục 3; ma trận ở file này | ⏳ |
+| 4 câu hỏi, chủ sở hữu, động lực (3.3) | README – Questions; notebook 02/03 – mục 1, 2 | ⏳ người sở hữu đã chốt; Q1 xong |
+| Độ sâu D1–D6 (3.3) | notebook 02 – mục 3; ma trận ở file này | ⏳ Q1 xong (D1–D6) |
 | Yêu cầu câu ML (3.3) | notebook 03 | ⏳ |
-| Phân tích từng câu (3.4) | notebook 02_q1–q3, 03 | ⏳ |
+| Phân tích từng câu (3.4) | notebook 02_q1–q3, 03 | ⏳ Q1 xong |
 | Tổng kết & reflection (3.5) | notebook 04 | ⏳ |
 | Cấu trúc repo (4) | toàn repo | ✅ |
 | README đủ nội dung (4) | README | ⏳ |
