@@ -42,14 +42,16 @@ Phase 2–4 có tính lặp: hiểu dữ liệu hơn thì quay lại sửa phase
 ## 4. Phân công câu hỏi (chọn ở Phase 3, sau khi xong notebook 01)
 
 Nhóm 2 người → **4 câu hỏi**, mỗi người sở hữu đúng 2 câu, **ít nhất 1 câu ML** (3.3).
-Các câu ứng viên và bằng chứng (chưa chốt): [`QUESTIONS.md`](QUESTIONS.md).
+Bộ câu và bằng chứng: [`QUESTIONS.md`](QUESTIONS.md) (đã chốt 4 câu và người sở hữu, `DECISIONS.md` #16).
 
 | Câu | Loại | Notebook | Người sở hữu |
 | --- | --- | --- | --- |
-| Q1 | non-ML | `02_analysis_q1.ipynb` | TODO |
-| Q2 | non-ML | `02_analysis_q2.ipynb` | TODO |
-| Q3 | non-ML | `02_analysis_q3.ipynb` | TODO |
-| Q4 | ML | `03_ml_question.ipynb` | TODO |
+| Q1 | non-ML | `02_analysis_q1.ipynb` | A (`minhnguyen1210`) |
+| Q2 | non-ML | `02_analysis_q2.ipynb` | B (`CaoThien1402`) |
+| Q3 | non-ML | `02_analysis_q3.ipynb` | B (`CaoThien1402`) |
+| Q4 | ML | `03_ml_question.ipynb` | A (`minhnguyen1210`) |
+
+Người sở hữu đã chốt khi họp ngày 2026-11-29 ([`DECISIONS.md`](DECISIONS.md) #16).
 
 Gợi ý cân bằng khối lượng: câu ML nặng nhất, nên người giữ Q4 giữ thêm 1 câu non-ML;
 người còn lại giữ 2 câu non-ML.
@@ -74,7 +76,7 @@ cả 3 câu non-ML gộp lại ≥ 4/6 tiêu chí.
 | `environment.yml` tái lập được | A | `conda env create -f environment.yml` chạy được trên máy A và B | ✅ (B chạy notebook 01 bằng kernel `gaming-ds` trong PR #1) |
 | Script tải dữ liệu | A | `bash scripts/download_data.sh` đưa đủ 21 file (phiên bản 1) vào `data/raw/<platform>/` | ✅ |
 | `.gitignore` chặn dữ liệu | A | `git status` không bao giờ hiện file trong `data/raw/` | ✅ |
-| Quy trình nhóm: `CONTRIBUTING.md`, kế hoạch, nhật ký quyết định, template PR/issue, hook chặn AI | A | cả hai đã đọc và đồng ý | ⏳ B đã làm theo quy trình PR (PR #1, #4) nhưng chưa xác nhận `DECISIONS.md` #1–5 |
+| Quy trình nhóm: `CONTRIBUTING.md`, kế hoạch, nhật ký quyết định, template PR/issue, hook chặn AI | A | cả hai đã đọc và đồng ý | ✅ (B xác nhận `DECISIONS.md` #1–5 ngày 2026-11-30, PR #8) |
 | Commit đầu tiên + push | A | `main` trên GitHub có commit `setup: ...` | ✅ |
 | Bảo vệ nhánh `main` trên GitHub | A | làm theo `CONTRIBUTING.md` mục 8 | ⏳ (2026-11-30: `main` vẫn chưa có ruleset hay branch protection) |
 | B chấp nhận lời mời repo, clone, setup theo `CONTRIBUTING.md` mục 3 | B | B chạy ô setup của notebook 01 không lỗi | ✅ (PR #1) |
@@ -134,9 +136,8 @@ Việc còn lại để đóng Phase 2 (rà soát notebook 01 ngày 2026-11-26, 
       không sớm hơn) nên đã bỏ.
 - [x] Đoạn mở đầu mục 2.4–2.8 chỉ mô tả phía người chơi; đã thêm phía game. (A, 2026-11-28)
 - [x] Mục 2.1: số giây đọc file trong chữ lệch với output; đã viết lại theo khoảng gần đúng. (A, 2026-11-28/29)
-- [x] Kiểm tra notebook 01 chạy lại từ kernel sạch: A chạy Restart & Run All ngày 2026-11-30, ô 1→28 không lỗi, output
-      giống bản trên `main` (chỉ khác số giây đọc file); mọi con số trong chữ khớp output hoặc dữ liệu thô. Không commit
-      lại bản chạy này (output không đổi); lần chạy lại cuối từ kernel sạch để ở Phase 7.
+- [x] Commit bản notebook 01 chạy lại từ kernel sạch: A chạy Restart & Run All ngày 2026-11-30, ô 1→28 không lỗi, output
+      giống bản trước (chỉ khác số giây đọc file); mọi con số trong chữ khớp output hoặc dữ liệu thô. (A, PR #8)
 - [x] Ghi các quyết định trong notebook 01 vào [`DECISIONS.md`](DECISIONS.md) (#7–#15): loại playtest; chuẩn hoá genre
       và so trong từng nền tảng; quy tắc giá và ngày 22/02/2025; `games` chỉ left join; cặp (người chơi, game); gắn cờ mở
       hàng loạt; censoring; xử lý thiếu ở người chơi Steam; định nghĩa `helpful > 0`. (A ghi ngày 2026-11-30;
@@ -148,6 +149,7 @@ Việc còn lại để đóng Phase 2 (rà soát notebook 01 ngày 2026-11-26, 
 - [ ] Loại câu "không đạt": trả lời được bằng 1 `groupby`/`value_counts`/`describe` + 1 biểu đồ; chỉ mô tả 1 biến; đáp án hiển nhiên.
 - [ ] Đối chiếu với các notebook công khai: **không trùng** câu hỏi của tác giả / Kaggle.
 - [ ] Chốt 4 câu, mỗi câu có: **câu hỏi** (đủ cụ thể để trả lời bằng dữ liệu), **động lực** (ai quan tâm, giúp quyết định gì), **người sở hữu**.
+      ⏳ Đã chốt 4 câu và người sở hữu (A: Q1, Q4 · B: Q2, Q3; `DECISIONS.md` #16); còn viết câu hỏi và động lực bằng lời của nhóm.
 - [ ] Điền ma trận D1–D6 ở mục 4 của file này; đạt ≥ 2/câu và ≥ 4/6 tổng.
 - [ ] Với câu ML: xác định trước người dùng của dự đoán, thời điểm dự đoán, cột bị loại (leakage), cách chia train/test.
 - [ ] Cập nhật bảng Questions và Question ownership trong README.
