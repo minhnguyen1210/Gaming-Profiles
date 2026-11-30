@@ -23,10 +23,10 @@ Each member owns two questions (spec 3.3); at least one question uses a machine 
 | Data collection | both | `notebooks/01_collection_exploration.ipynb` |
 | Data exploration: game tables (`games`, `achievements`, `prices`) | `minhnguyen1210` | `notebooks/01_collection_exploration.ipynb` |
 | Data exploration: player tables (`players`, `history`, `purchased_games`, `reviews`, `friends`, `private_steamids`) | `CaoThien1402` | `notebooks/01_collection_exploration.ipynb` |
-| Q1 (non-ML) | TODO | `notebooks/02_analysis_q1.ipynb` |
-| Q2 (non-ML) | TODO | `notebooks/02_analysis_q2.ipynb` |
-| Q3 (non-ML) | TODO | `notebooks/02_analysis_q3.ipynb` |
-| Q4 (ML) | TODO | `notebooks/03_ml_question.ipynb` |
+| Q1 (non-ML) | `minhnguyen1210` | `notebooks/02_analysis_q1.ipynb` |
+| Q2 (non-ML) | `CaoThien1402` | `notebooks/02_analysis_q2.ipynb` |
+| Q3 (non-ML) | `CaoThien1402` | `notebooks/02_analysis_q3.ipynb` |
+| Q4 (ML) | `minhnguyen1210` | `notebooks/03_ml_question.ipynb` |
 | Summary & reflection | both | `notebooks/04_summary_reflection.ipynb` |
 | Slides | both | `slides.pdf` |
 
@@ -73,10 +73,10 @@ TODO: how our questions differ from the work above.
 
 | # | Question | Owner | Type | Depth criteria |
 | --- | --- | --- | --- | --- |
-| Q1 | TODO | TODO | non-ML | TODO |
-| Q2 | TODO | TODO | non-ML | TODO |
-| Q3 | TODO | TODO | non-ML | TODO |
-| Q4 | TODO | TODO | ML | — |
+| Q1 | TODO | `minhnguyen1210` | non-ML | TODO |
+| Q2 | TODO | `CaoThien1402` | non-ML | TODO |
+| Q3 | TODO | `CaoThien1402` | non-ML | TODO |
+| Q4 | TODO | `minhnguyen1210` | ML | — |
 
 Depth criteria: D1 combining data, D2 reshaping & time, D3 derived variables, D4 controlling for a confounder,
 D5 quantifying uncertainty, D6 robustness check. Each non-ML question uses at least two; together they cover
