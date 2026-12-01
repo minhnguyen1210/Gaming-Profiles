@@ -73,8 +73,8 @@ TODO: how our questions differ from the work above.
 
 | # | Question | Owner | Type | Depth criteria |
 | --- | --- | --- | --- | --- |
+| Q2 | Do PlayStation trophy grades (Bronze, Silver, Gold) reflect how hard the trophies really are, measured by the share of players who unlock them? Why do Gold trophies look as easy as Bronze ones when all games are pooled? | `CaoThien1402` | non-ML | D1, D3, D4, D5, D6 |
 | Q1 | During Steam's 2024 Winter Sale, how deep were the discounts, and how did the depth vary with game age and regular price tier? After the sale, did prices return to their pre-sale level, or did some games become more expensive? | `minhnguyen1210` | non-ML | D1, D2, D3, D4, D5, D6 |
-| Q2 | TODO | `CaoThien1402` | non-ML | TODO |
 | Q3 | TODO | `CaoThien1402` | non-ML | TODO |
 | Q4 | At the moment a Steam review is posted, can we predict whether it will receive at least two "helpful" votes? Beyond its length, which characteristics of the review, its author and the game drive that prediction? | `minhnguyen1210` | ML | — |
 
