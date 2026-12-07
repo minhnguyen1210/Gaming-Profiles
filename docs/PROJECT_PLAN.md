@@ -4,11 +4,10 @@
 > [`docs/CSC17104_2026_Final_Project.pdf`](CSC17104_2026_Final_Project.pdf) (số mục trong ngoặc là mục của đề).
 > Quy trình làm việc (Git, commit, review, dùng AI) nằm ở [`CONTRIBUTING.md`](../CONTRIBUTING.md).
 >
-> **Cập nhật trạng thái lần cuối: 2026-11-30.** Phase 2 **xong**: notebook 01 hoàn chỉnh (mục 1–3, cả hai phía; PR #1–#7
-> đã merge), các quyết định đã ghi vào `DECISIONS.md` (#7–#15, cả hai đã đồng ý ngày 2026-11-30). Phase 1 còn phần README
-> (known limitations, notebook Kaggle, "how we differ"), làm cùng Phase 3. Phase 3: đã chốt 4 câu và người sở hữu
-> (`DECISIONS.md` #16). Phase 4: **Q1 xong** (A, notebook `02_analysis_q1.ipynb`, 2026-11-30, chờ PR); Q2, Q3 (B) và
-> Q4 (A) chưa bắt đầu.
+> **Cập nhật trạng thái lần cuối: 2026-12-07.** Phase 2 **xong**: notebook 01 hoàn chỉnh, các quyết định đã ghi vào
+> `DECISIONS.md` (#7–#15). Phase 1 còn phần README về hạn chế, notebook Kaggle và đối chiếu với công việc đã công bố.
+> Phase 3: đã chốt bốn câu và người sở hữu (`DECISIONS.md` #16). Phase 4: Q1 và Q2 đã merge (PR #10 và #11);
+> Q3 đã có notebook và ba hình, chờ hoàn thiện và review ở [PR #12](https://github.com/minhnguyen1210/Gaming-Profiles/pull/12); Q4 còn ở dạng khung.
 
 ## 1. Mục tiêu
 
@@ -24,7 +23,7 @@ mỗi người tự commit phần mình, và phải giải thích được **m�
 | Ký hiệu | Họ tên | MSSV | GitHub |
 | --- | --- | --- | --- |
 | A | TODO | TODO | `minhnguyen1210` |
-| B | TODO | TODO | `CaoThien1402` |
+| B | TODO | 24127122 | `CaoThien1402` |
 
 ## 3. Tổng quan các phase
 
@@ -64,9 +63,9 @@ cả 3 câu non-ML gộp lại ≥ 4/6 tiêu chí.
 | | D1 Ghép dữ liệu | D2 Reshape & thời gian | D3 Biến phái sinh | D4 Kiểm soát nhiễu | D5 Độ bất định | D6 Độ vững |
 | --- | --- | --- | --- | --- | --- | --- |
 | Q1 | ✅ panel giá ↔ `games` (left join, 110 game không khớp) | ✅ pivot game × 45 ngày; trước / trong / sau Winter Sale | ✅ giá thường, % giảm, tuổi game, nhóm mức giá | ✅ tuổi game xét trong từng nhóm mức giá | ✅ bootstrap CI 95 % cho mức giảm trung bình và chênh lệch cũ − mới | ✅ giá thường / giá trước sale: trung vị ↔ giá cao nhất |
-| Q2 | | | | | | |
-| Q3 | | | | | | |
-| **Tổng phủ** | | | | | | |
+| Q2 | ✅ ghép `history` với `achievements` theo trophy, nối `games` để lấy hệ máy | — | ✅ tỉ lệ người mở trophy | ✅ so hạng trophy trong cùng game | ✅ bootstrap theo game | ✅ đổi ngưỡng số người tối thiểu mỗi game |
+| Q3 | ✅ ghép cặp người chơi–game từ `history` với quy mô game từ `achievements` | — | ✅ số ngày giữa lần mở đầu và cuối, biến quay lại và nhóm quy mô game | ✅ phân tầng và chuẩn hoá theo số thành tựu mỗi game | ✅ bootstrap theo người chơi | ✅ đổi mốc N, cách xử lý cặp đã hoàn thành, cặp mở hàng loạt và thời gian theo dõi |
+| **Tổng phủ** | Q1, Q2, Q3 | Q1 | Q1, Q2, Q3 | Q1, Q2, Q3 | Q1, Q2, Q3 | Q1, Q2, Q3 |
 
 ## 5. Chi tiết từng phase
 
@@ -152,8 +151,8 @@ Việc còn lại để đóng Phase 2 (rà soát notebook 01 ngày 2026-11-26, 
 - [ ] Đối chiếu với các notebook công khai: **không trùng** câu hỏi của tác giả / Kaggle.
 - [ ] Chốt 4 câu, mỗi câu có: **câu hỏi** (đủ cụ thể để trả lời bằng dữ liệu), **động lực** (ai quan tâm, giúp quyết định gì), **người sở hữu**.
       ⏳ Đã chốt 4 câu và người sở hữu (A: Q1, Q4 · B: Q2, Q3; `DECISIONS.md` #16); còn viết câu hỏi và động lực bằng lời của nhóm
-      (Q1 xong: notebook `02_analysis_q1.ipynb` mục 1–2 và bảng Questions trong README; còn Q2, Q3, Q4).
-- [ ] Điền ma trận D1–D6 ở mục 4 của file này; đạt ≥ 2/câu và ≥ 4/6 tổng. (Q1 đã điền: D1–D6; còn Q2, Q3)
+      (Q1–Q3 có câu hỏi và động lực trong notebook và câu hỏi trong README; còn Q4).
+- [x] Điền ma trận D1–D6 ở mục 4 của file này; mỗi câu non-ML có ít nhất 2 tiêu chí, tổng phủ 6/6.
 - [ ] Với câu ML: xác định trước người dùng của dự đoán, thời điểm dự đoán, cột bị loại (leakage), cách chia train/test.
 - [ ] Cập nhật bảng Questions và Question ownership trong README.
 
@@ -161,8 +160,9 @@ Việc còn lại để đóng Phase 2 (rà soát notebook 01 ngày 2026-11-26, 
 
 **Mỗi câu non-ML (02_analysis_qN):**
 
-Trạng thái: **Q1 ✅** đạt đủ checklist dưới đây (A, 2026-11-30: 3 hình `q1_*.png`, trả lời có số ở mục 8, thảo luận và
-hạn chế ở mục 9, chạy lại từ kernel sạch không lỗi); Q2, Q3 ⏳ (B). Các ô bên dưới đánh dấu khi cả ba câu đều đạt.
+Trạng thái: Q1 và Q2 đã merge. Q3 đã chạy lại đủ 11 ô code trong thư mục kiểm tra ngày 2026-12-07, tái tạo bảng kết quả
+30 ngày và ba hình. Q3 chờ B chốt cách diễn đạt ở mục 8–9 và A review
+[PR #12](https://github.com/minhnguyen1210/Gaming-Profiles/pull/12). Các ô bên dưới đánh dấu khi cả ba câu đều đạt.
 
 - [ ] Tiền xử lý: mô tả các bước bằng Markdown trước, rồi mới code.
 - [ ] **In số dòng sau mỗi bước làm thay đổi dữ liệu** (lọc, merge, xoá) và giải thích thay đổi.
@@ -222,10 +222,10 @@ hạn chế ở mục 9, chạy lại từ kernel sạch không lỗi); Q2, Q3 �
 | Khai báo phân tích đã có + khác biệt (2) | README – Related public work | ⏳ thiếu notebook Kaggle + "how we differ" |
 | Thu thập dữ liệu (3.1) | notebook 01 – mục 1 | ✅ (PR #2, rút gọn 2026-11-28) |
 | Khám phá dữ liệu + tóm tắt (3.2) | notebook 01 – mục 2, 3 | ✅ cả hai phía (PR #1–#7, kiểm tra lại 2026-11-30) |
-| 4 câu hỏi, chủ sở hữu, động lực (3.3) | README – Questions; notebook 02/03 – mục 1, 2 | ⏳ người sở hữu đã chốt; Q1 xong |
-| Độ sâu D1–D6 (3.3) | notebook 02 – mục 3; ma trận ở file này | ⏳ Q1 xong (D1–D6) |
+| 4 câu hỏi, chủ sở hữu, động lực (3.3) | README – Questions; notebook 02/03 – mục 1, 2 | ⏳ đã chốt người sở hữu; Q1–Q3 có câu hỏi và động lực; còn Q4 |
+| Độ sâu D1–D6 (3.3) | notebook 02 – mục 3; ma trận ở file này | ✅ Q1–Q3 đã có trong ma trận, tổng phủ 6/6 |
 | Yêu cầu câu ML (3.3) | notebook 03 | ⏳ |
-| Phân tích từng câu (3.4) | notebook 02_q1–q3, 03 | ⏳ Q1 xong |
+| Phân tích từng câu (3.4) | notebook 02_q1–q3, 03 | ⏳ Q1 và Q2 đã merge; Q3 chờ review; Q4 còn ở dạng khung |
 | Tổng kết & reflection (3.5) | notebook 04 | ⏳ |
 | Cấu trúc repo (4) | toàn repo | ✅ |
 | README đủ nội dung (4) | README | ⏳ |
