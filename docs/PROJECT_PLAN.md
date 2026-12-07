@@ -4,11 +4,13 @@
 > [`docs/CSC17104_2026_Final_Project.pdf`](CSC17104_2026_Final_Project.pdf) (số mục trong ngoặc là mục của đề).
 > Quy trình làm việc (Git, commit, review, dùng AI) nằm ở [`CONTRIBUTING.md`](../CONTRIBUTING.md).
 >
-> **Cập nhật trạng thái lần cuối: 2026-11-30.** Phase 2 **xong**: notebook 01 hoàn chỉnh (mục 1–3, cả hai phía; PR #1–#7
+> **Cập nhật trạng thái lần cuối: 2026-12-07.** Phase 2 **xong**: notebook 01 hoàn chỉnh (mục 1–3, cả hai phía; PR #1–#8
 > đã merge), các quyết định đã ghi vào `DECISIONS.md` (#7–#15, cả hai đã đồng ý ngày 2026-11-30). Phase 1 còn phần README
 > (known limitations, notebook Kaggle, "how we differ"), làm cùng Phase 3. Phase 3: đã chốt 4 câu và người sở hữu
-> (`DECISIONS.md` #16). Phase 4: **Q1 xong** (A, notebook `02_analysis_q1.ipynb`, 2026-11-30, PR #10 đang mở);
-> **Q4 xong** (A, notebook `03_ml_question.ipynb`, 2026-11-30, chưa mở PR); Q2, Q3 (B) chưa bắt đầu.
+> (`DECISIONS.md` #16). Phase 4: **Q1 xong** (A, notebook `02_analysis_q1.ipynb`, PR #10 merge 2026-11-30);
+> **Q2 xong** (B, notebook `02_analysis_q2.ipynb`, PR #11 merge 2026-12-01); **Q3** (B, notebook `02_analysis_q3.ipynb`,
+> PR #12 đang mở từ 2026-12-04, chờ review); **Q4 xong** (A, notebook `03_ml_question.ipynb`, nhánh `ml/helpful-reviews`,
+> chờ mở PR). Phase 5–7 (notebook 04, slides, kiểm tra cuối) chưa bắt đầu.
 
 ## 1. Mục tiêu
 
