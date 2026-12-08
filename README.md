@@ -12,7 +12,7 @@ TODO: one-paragraph project summary (written once the questions are fixed).
 | Member | Student ID | GitHub |
 | --- | --- | --- |
 | TODO | TODO | [`minhnguyen1210`](https://github.com/minhnguyen1210) |
-| TODO | TODO | [`CaoThien1402`](https://github.com/CaoThien1402) |
+| TODO | 24127122 | [`CaoThien1402`](https://github.com/CaoThien1402) |
 
 ## Question ownership & task breakdown
 
@@ -67,7 +67,9 @@ TODO (team): known limitations and biases, in our own words (see notebook 01, se
 | GameStatsHub [`analysis/behavior.ipynb`](https://github.com/Smipe-a/gamestatshub/blob/main/analysis/behavior.ipynb) (dataset author) | 2024 activity by hour/weekday/month, detection of achievement manipulation, MAU/WAU, completion rates (Kruskal–Wallis + Dunn tests), share of never-launched games, purchases by region/year/genre, ARPU and LTV with GDP per capita |
 | Kaggle notebooks on this dataset | TODO: list them from the dataset's *Code* tab |
 
-TODO: how our questions differ from the work above.
+Q3 follows player–game pairs from their first achievement to a later unlock in the same game. It compares return rates across platforms by the number of achievements per game. The dataset author reports completion rates and overall activity (MAU/WAU).
+
+TODO: explain how Q1, Q2 and Q4 differ from the related public work.
 
 ## Questions
 
@@ -75,7 +77,7 @@ TODO: how our questions differ from the work above.
 | --- | --- | --- | --- | --- |
 | Q1 | During Steam's 2024 Winter Sale, how deep were the discounts, and how did the depth vary with game age and regular price tier? After the sale, did prices return to their pre-sale level, or did some games become more expensive? | `minhnguyen1210` | non-ML | D1, D2, D3, D4, D5, D6 |
 | Q2 | Do PlayStation trophy grades (Bronze, Silver, Gold) reflect how hard the trophies really are, measured by the share of players who unlock them? Why do Gold trophies look as easy as Bronze ones when all games are pooled? | `CaoThien1402` | non-ML | D1, D3, D4, D5, D6 |
-| Q3 | TODO | `CaoThien1402` | non-ML | TODO |
+| Q3 | What share of eligible player–game pairs record another achievement in the same game at least 30 days after the first unlock? How does that share differ across Steam, PlayStation and Xbox when accounting for the number of achievements per game? | `CaoThien1402` | non-ML | D1, D3, D4, D5, D6 |
 | Q4 | At the moment a Steam review is posted, can we predict whether it will receive at least two "helpful" votes? Beyond its length, which characteristics of the review, its author and the game drive that prediction? | `minhnguyen1210` | ML | — |
 
 Depth criteria: D1 combining data, D2 reshaping & time, D3 derived variables, D4 controlling for a confounder,

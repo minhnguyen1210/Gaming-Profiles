@@ -1,9 +1,8 @@
 # Câu hỏi nghiên cứu — đề xuất và bằng chứng
 
-> **Trạng thái: ĐỀ XUẤT, chưa chốt.** Notebook 01 (Phase 2) đã xong ngày 2026-11-30 và đã đo lại các số liệu chung ở đây
-> (khớp; mục 3.4 của notebook nêu đúng bốn hướng Q1–Q4). Bước tiếp theo (Phase 3): chọn 4 câu và người sở hữu
-> ([`DECISIONS.md`](DECISIONS.md) #6). Khi chốt thì ghi vào `DECISIONS.md`, bảng Questions
-> trong [`README.md`](../README.md) và ma trận D1–D6 trong [`PROJECT_PLAN.md`](PROJECT_PLAN.md).
+> **Trạng thái:** Bốn hướng nghiên cứu và người sở hữu đã chốt trong [`DECISIONS.md`](DECISIONS.md) #16.
+> Tài liệu này lưu các đề xuất và số liệu khảo sát ban đầu. Xem [`README.md`](../README.md) và
+> [`PROJECT_PLAN.md`](PROJECT_PLAN.md) để theo dõi câu hỏi và tiến độ triển khai.
 >
 > **Nguồn gốc:** bộ câu đầu tiên được gợi ý khi brainstorm với Claude Code (2026-11-01). Ngày 2026-11-20, Claude Code
 > rà soát lại bộ câu đó trên dữ liệu thật, thử thêm 6 hướng mới, rồi đề xuất bộ 4 câu dưới đây (thay câu Q2 cũ, sửa
@@ -28,7 +27,7 @@ Nhóm 2 người → **đúng 4 câu**: **3 câu non-ML + 1 câu ML** (đề, m�
 | --- | --- | --- | --- | --- | --- |
 | Q1 | non-ML | Đợt sale Steam: giảm sâu tới đâu, sau sale giá có tăng lên không | Steam `prices`, `games` | `02_analysis_q1.ipynb` | TODO |
 | Q2 | non-ML | Hạng trophy PlayStation có phản ánh độ khó thật không | PS `history`, `achievements` | `02_analysis_q2.ipynb` | TODO |
-| Q3 | non-ML | Sau thành tựu đầu tiên, người chơi có quay lại game không | `history`, `achievements` cả 3 nền tảng | `02_analysis_q3.ipynb` | TODO |
+| Q3 | non-ML | Sau thành tựu đầu tiên, người chơi có quay lại game không | `history`, `achievements` cả 3 nền tảng | `02_analysis_q3.ipynb` | `CaoThien1402` |
 | Q4 | ML | Dự đoán review Steam có được ≥ 2 vote "helpful" không | Steam `reviews`, `players`, `games` | `03_ml_question.ipynb` | TODO |
 
 ### 1.2 Ma trận tiêu chí độ sâu (dự kiến)
@@ -202,6 +201,8 @@ với độ khó thực tế.
 ---
 
 ## 5. Q3 — Sau thành tựu đầu tiên, người chơi có quay lại game không? (non-ML)
+
+> Bản triển khai: [`02_analysis_q3.ipynb`](../notebooks/02_analysis_q3.ipynb), [PR #12](https://github.com/minhnguyen1210/Gaming-Profiles/pull/12). Mốc chính là **từ đủ 30 ngày**, tính trên cặp người chơi–game đủ điều kiện theo [`DECISIONS.md`](DECISIONS.md) #17. Số liệu dưới đây là từ bước khảo sát ban đầu; xem mục 7 của notebook để đối chiếu kết quả theo định nghĩa trong PR.
 
 **Câu hỏi (nháp):** Sau thành tựu đầu tiên trong một game, bao nhiêu % người chơi **quay lại** mở thêm thành tựu sau 30 ngày?
 Tỉ lệ này khác nhau thế nào giữa Steam, PlayStation và Xbox khi so trong cùng nhóm số thành tựu của game?
