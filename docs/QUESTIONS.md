@@ -25,10 +25,10 @@ Nhóm 2 người → **đúng 4 câu**: **3 câu non-ML + 1 câu ML** (đề, m�
 
 | Câu | Loại | Chủ đề | Dữ liệu chính | Notebook | Người sở hữu |
 | --- | --- | --- | --- | --- | --- |
-| Q1 | non-ML | Đợt sale Steam: giảm sâu tới đâu, sau sale giá có tăng lên không | Steam `prices`, `games` | `02_analysis_q1.ipynb` | TODO |
-| Q2 | non-ML | Hạng trophy PlayStation có phản ánh độ khó thật không | PS `history`, `achievements` | `02_analysis_q2.ipynb` | TODO |
+| Q1 | non-ML | Đợt sale Steam: giảm sâu tới đâu, sau sale giá có tăng lên không | Steam `prices`, `games` | `02_analysis_q1.ipynb` | `minhnguyen1210` |
+| Q2 | non-ML | Hạng trophy PlayStation có phản ánh độ khó thật không | PS `history`, `achievements` | `02_analysis_q2.ipynb` | `CaoThien1402` |
 | Q3 | non-ML | Sau thành tựu đầu tiên, người chơi có quay lại game không | `history`, `achievements` cả 3 nền tảng | `02_analysis_q3.ipynb` | `CaoThien1402` |
-| Q4 | ML | Dự đoán review Steam có được ≥ 2 vote "helpful" không | Steam `reviews`, `players`, `games` | `03_ml_question.ipynb` | TODO |
+| Q4 | ML | Dự đoán review Steam có được ≥ 2 vote "helpful" không | Steam `reviews`, `players`, `games` | `03_ml_question.ipynb` | `minhnguyen1210` |
 
 ### 1.2 Ma trận tiêu chí độ sâu (dự kiến)
 
@@ -91,6 +91,8 @@ Mọi kết luận về hành vi (Q2, Q3) chỉ đúng cho nhóm này, phải n�
 
 ## 3. Q1 — Đợt sale Steam: giảm sâu tới đâu, sau sale giá có tăng lên không? (non-ML)
 
+> Bản triển khai: [`02_analysis_q1.ipynb`](../notebooks/02_analysis_q1.ipynb), [PR #10](https://github.com/minhnguyen1210/Gaming-Profiles/pull/10). Số liệu dưới đây là từ bước khảo sát ban đầu; kết quả cuối cùng ở mục 7–8 của notebook.
+
 **Câu hỏi (nháp):** Trong đợt sale cuối năm 2024 của Steam, game được giảm giá sâu tới mức nào, và mức giảm khác nhau thế nào
 theo tuổi game và mức giá gốc? Sau khi sale kết thúc, bao nhiêu game quay về đúng giá cũ, bao nhiêu game **tăng giá**?
 
@@ -146,6 +148,8 @@ theo tuổi game và mức giá gốc? Sau khi sale kết thúc, bao nhiêu game
 ---
 
 ## 4. Q2 — Hạng trophy PlayStation có phản ánh độ khó thật không? (non-ML)
+
+> Bản triển khai: [`02_analysis_q2.ipynb`](../notebooks/02_analysis_q2.ipynb), [PR #11](https://github.com/minhnguyen1210/Gaming-Profiles/pull/11). Số liệu dưới đây là từ bước khảo sát ban đầu; kết quả cuối cùng ở mục 7–8 của notebook.
 
 **Câu hỏi (nháp):** Trophy Bronze, Silver, Gold trên PlayStation có thật sự khó dần, đo bằng tỉ lệ người chơi mở được?
 Vì sao khi gộp mọi game lại, trophy Gold trông còn **dễ** hơn Bronze?
@@ -264,6 +268,8 @@ theo thời gian** sau khi bắt đầu. Vẫn phải khai báo trong README vì
 
 ## 6. Q4 — Review nào sẽ được bình chọn "helpful"? (ML)
 
+> Bản triển khai: [`03_ml_question.ipynb`](../notebooks/03_ml_question.ipynb), [PR #13](https://github.com/minhnguyen1210/Gaming-Profiles/pull/13). Khác kế hoạch bên dưới: chia dữ liệu **train 2019–2022, test 2023** (không phải train 2014–2020, test 2021–2022), vì tỉ lệ review được vote đổi mức từ năm 2019 (mục 5 của notebook). Kết quả cuối cùng ở mục 12–15 của notebook.
+
 **Câu hỏi (nháp):** Ngay khi một review Steam vừa được đăng, có dự đoán được review đó sẽ nhận **ít nhất hai** lượt "helpful"
 không? Ngoài độ dài, những đặc điểm nào của review, người viết và game quyết định điều đó?
 
@@ -343,10 +349,12 @@ số review game đó đã có **trước ngày đăng** · số review tác gi�
 ## 8. Việc tiếp theo
 
 - [x] Làm xong notebook 01 (2026-11-30).
-- [ ] Hai thành viên chọn giữ / sửa / thay từng câu (ghi lý do vào [`DECISIONS.md`](DECISIONS.md)).
-- [ ] Chốt người sở hữu từng câu (mục 1.3).
+- [x] Hai thành viên chọn giữ / sửa / thay từng câu (ghi lý do vào [`DECISIONS.md`](DECISIONS.md)). (giữ cả 4 câu, #16)
+- [x] Chốt người sở hữu từng câu (mục 1.3). (A: Q1, Q4 · B: Q2, Q3; #16)
 - [ ] Xem tab *Code* của dataset trên Kaggle, đảm bảo không trùng câu hỏi; ghi vào README mục *Related public work*.
 - [x] Trong Phase 2, đo lại các số liệu ở trên trong notebook 01 bằng code của nhóm (mục 2–3). Các số riêng của từng câu
       (tỉ lệ mở trophy, tỉ lệ quay lại, thử mô hình nhanh) chưa đo trong notebook 01: đo lại trong notebook của câu đó.
-- [ ] Người giữ Q4 bắt đầu học scikit-learn (`Pipeline`, `GridSearchCV`, `TimeSeriesSplit`, `permutation_importance`).
-- [ ] Viết lại câu hỏi bằng lời của nhóm, cập nhật README (tiếng Anh), notebook 02/03 (mục 1–3) và ma trận trong `PROJECT_PLAN.md`.
+- [x] Người giữ Q4 bắt đầu học scikit-learn (`Pipeline`, `GridSearchCV`, `TimeSeriesSplit`, `permutation_importance`).
+      (dùng trong `03_ml_question.ipynb`)
+- [x] Viết lại câu hỏi bằng lời của nhóm, cập nhật README (tiếng Anh), notebook 02/03 (mục 1–3) và ma trận trong `PROJECT_PLAN.md`.
+      (Q1–Q4 trong bảng Questions của README; ma trận D1–D6 điền ở PR #14)
