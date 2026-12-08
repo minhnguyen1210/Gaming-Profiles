@@ -4,10 +4,13 @@
 > [`docs/CSC17104_2026_Final_Project.pdf`](CSC17104_2026_Final_Project.pdf) (số mục trong ngoặc là mục của đề).
 > Quy trình làm việc (Git, commit, review, dùng AI) nằm ở [`CONTRIBUTING.md`](../CONTRIBUTING.md).
 >
-> **Cập nhật trạng thái lần cuối: 2026-12-07.** Phase 2 **xong**: notebook 01 hoàn chỉnh, các quyết định đã ghi vào
-> `DECISIONS.md` (#7–#15). Phase 1 còn phần README về hạn chế, notebook Kaggle và đối chiếu với công việc đã công bố.
-> Phase 3: đã chốt bốn câu và người sở hữu (`DECISIONS.md` #16). Phase 4: Q1 và Q2 đã merge (PR #10 và #11);
-> Q3 đã có notebook và ba hình, chờ hoàn thiện và review ở [PR #12](https://github.com/minhnguyen1210/Gaming-Profiles/pull/12); Q4 còn ở dạng khung.
+> **Cập nhật trạng thái lần cuối: 2026-12-07.** Phase 2 **xong**: notebook 01 hoàn chỉnh (mục 1–3, cả hai phía; PR #1–#8
+> đã merge), các quyết định đã ghi vào `DECISIONS.md` (#7–#15, cả hai đã đồng ý ngày 2026-11-30). Phase 1 còn phần README
+> (known limitations, notebook Kaggle, "how we differ"), làm cùng Phase 3. Phase 3: đã chốt 4 câu và người sở hữu
+> (`DECISIONS.md` #16). Phase 4: **Q1 xong** (A, notebook `02_analysis_q1.ipynb`, PR #10 merge 2026-11-30);
+> **Q2 xong** (B, notebook `02_analysis_q2.ipynb`, PR #11 merge 2026-12-01); **Q3** (B, notebook `02_analysis_q3.ipynb`,
+> PR #12 merge 2026-12-07; tài liệu Q3 ở PR #14; B còn chốt cách diễn đạt mục 8–9); **Q4 xong** (A, notebook
+> `03_ml_question.ipynb`, PR #13 merge 2026-12-07). Phase 5–7 (notebook 04, slides, kiểm tra cuối) chưa bắt đầu.
 
 ## 1. Mục tiêu
 
@@ -151,9 +154,10 @@ Việc còn lại để đóng Phase 2 (rà soát notebook 01 ngày 2026-11-26, 
 - [ ] Đối chiếu với các notebook công khai: **không trùng** câu hỏi của tác giả / Kaggle.
 - [ ] Chốt 4 câu, mỗi câu có: **câu hỏi** (đủ cụ thể để trả lời bằng dữ liệu), **động lực** (ai quan tâm, giúp quyết định gì), **người sở hữu**.
       ⏳ Đã chốt 4 câu và người sở hữu (A: Q1, Q4 · B: Q2, Q3; `DECISIONS.md` #16); còn viết câu hỏi và động lực bằng lời của nhóm
-      (Q1–Q3 có câu hỏi và động lực trong notebook và câu hỏi trong README; còn Q4).
+      (Q1–Q4 đã có câu hỏi và động lực ở mục 1–2 của notebook và câu hỏi trong bảng Questions của README).
 - [x] Điền ma trận D1–D6 ở mục 4 của file này; mỗi câu non-ML có ít nhất 2 tiêu chí, tổng phủ 6/6.
-- [ ] Với câu ML: xác định trước người dùng của dự đoán, thời điểm dự đoán, cột bị loại (leakage), cách chia train/test.
+- [x] Với câu ML: xác định trước người dùng của dự đoán, thời điểm dự đoán, cột bị loại (leakage), cách chia train/test.
+      (Q4: notebook `03_ml_question.ipynb` mục 2, 6, 7)
 - [ ] Cập nhật bảng Questions và Question ownership trong README.
 
 ### Phase 4 — Phân tích (3.4) → mỗi người làm notebook của mình
@@ -175,13 +179,19 @@ Trạng thái: Q1 và Q2 đã merge. Q3 đã chạy lại đủ 11 ô code trong
 
 **Câu ML (03_ml_question) — đủ 6 yêu cầu của đề:**
 
-- [ ] Bài toán dự đoán có người dùng rõ ràng; chỉ dùng feature có tại thời điểm dự đoán; **liệt kê cột bị loại vì leakage**.
-- [ ] Chia dữ liệu đúng: theo thời gian (dữ liệu có thời gian) hoặc theo nhóm (nhiều dòng cùng một người chơi/game).
-- [ ] ≥ 2 mô hình + 1 baseline đơn giản; **mọi tiền xử lý nằm trong `Pipeline`**.
-- [ ] Tune bằng cross-validation **chỉ trên train**; test **đúng 1 lần**; metric có giải thích.
-- [ ] Phân tích lỗi: sai ở nhóm con nào, khoảng giá trị nào, ví dụ dòng cụ thể.
-- [ ] Diễn giải (ví dụ permutation importance) và **trả lời câu hỏi gốc**, không chỉ báo điểm.
-- [ ] Đặt `random_state` cố định để kết quả tái lập.
+Trạng thái: **Q4 ✅** (A, 2026-11-30: 4 hình `q4_*.png`, trả lời ở mục 15, hạn chế ở mục 16, chạy lại từ kernel sạch
+không lỗi). Kết quả chính: test AP 0,662 (gradient boosting) so với baseline 0,329.
+
+- [x] Bài toán dự đoán có người dùng rõ ràng; chỉ dùng feature có tại thời điểm dự đoán; **liệt kê cột bị loại vì leakage**.
+      (mục 2, 6)
+- [x] Chia dữ liệu đúng: theo thời gian (dữ liệu có thời gian) hoặc theo nhóm (nhiều dòng cùng một người chơi/game).
+      (theo thời gian: train 2019–2022, test 2023; báo riêng tác giả mới; mục 7, 13)
+- [x] ≥ 2 mô hình + 1 baseline đơn giản; **mọi tiền xử lý nằm trong `Pipeline`**. (mục 9, 10)
+- [x] Tune bằng cross-validation **chỉ trên train**; test **đúng 1 lần**; metric có giải thích.
+      (`GridSearchCV` + `TimeSeriesSplit`; average precision; mục 8, 11, 12)
+- [x] Phân tích lỗi: sai ở nhóm con nào, khoảng giá trị nào, ví dụ dòng cụ thể. (mục 13)
+- [x] Diễn giải (ví dụ permutation importance) và **trả lời câu hỏi gốc**, không chỉ báo điểm. (mục 14, 15)
+- [x] Đặt `random_state` cố định để kết quả tái lập. (`RANDOM_STATE` cho mô hình, mẫu con và permutation importance)
 
 **Review chéo:** người kia review PR của từng câu theo checklist trong `CONTRIBUTING.md`, và phải hiểu được code
 (vì Q&A có thể hỏi bất kỳ ai về bất kỳ phần nào).
@@ -222,10 +232,10 @@ Trạng thái: Q1 và Q2 đã merge. Q3 đã chạy lại đủ 11 ô code trong
 | Khai báo phân tích đã có + khác biệt (2) | README – Related public work | ⏳ thiếu notebook Kaggle + "how we differ" |
 | Thu thập dữ liệu (3.1) | notebook 01 – mục 1 | ✅ (PR #2, rút gọn 2026-11-28) |
 | Khám phá dữ liệu + tóm tắt (3.2) | notebook 01 – mục 2, 3 | ✅ cả hai phía (PR #1–#7, kiểm tra lại 2026-11-30) |
-| 4 câu hỏi, chủ sở hữu, động lực (3.3) | README – Questions; notebook 02/03 – mục 1, 2 | ⏳ đã chốt người sở hữu; Q1–Q3 có câu hỏi và động lực; còn Q4 |
+| 4 câu hỏi, chủ sở hữu, động lực (3.3) | README – Questions; notebook 02/03 – mục 1, 2 | ✅ đã chốt người sở hữu; Q1–Q4 có câu hỏi và động lực |
 | Độ sâu D1–D6 (3.3) | notebook 02 – mục 3; ma trận ở file này | ✅ Q1–Q3 đã có trong ma trận, tổng phủ 6/6 |
-| Yêu cầu câu ML (3.3) | notebook 03 | ⏳ |
-| Phân tích từng câu (3.4) | notebook 02_q1–q3, 03 | ⏳ Q1 và Q2 đã merge; Q3 chờ review; Q4 còn ở dạng khung |
+| Yêu cầu câu ML (3.3) | notebook 03 | ✅ Q4 (2026-11-30) |
+| Phân tích từng câu (3.4) | notebook 02_q1–q3, 03 | ⏳ Q1, Q2, Q4 xong; Q3 đã merge (PR #12), B còn chốt cách diễn đạt mục 8–9 |
 | Tổng kết & reflection (3.5) | notebook 04 | ⏳ |
 | Cấu trúc repo (4) | toàn repo | ✅ |
 | README đủ nội dung (4) | README | ⏳ |
