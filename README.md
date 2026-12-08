@@ -5,14 +5,19 @@ University of Science, VNU-HCM). We carry out a complete data science workflow o
 *Gaming Profiles 2025 (Steam, PlayStation, Xbox)*. The project brief is in
 [`docs/CSC17104_2026_Final_Project.pdf`](docs/CSC17104_2026_Final_Project.pdf).
 
-TODO: one-paragraph project summary (written once the questions are fixed).
+The dataset links store catalogues, prices, achievement histories and reviews of Steam, PlayStation and Xbox in 21
+tables. We use it to answer four questions: how deep the 2024 Steam Winter Sale discounts were and whether prices came
+back afterwards (Q1), whether PlayStation trophy grades reflect real difficulty (Q2), how many players come back to a
+game a month after their first achievement (Q3), and whether a Steam review's helpful votes can be predicted when it is
+posted (Q4, machine learning). The three non-ML answers control for a confounder, report bootstrap intervals and are
+checked under other reasonable choices; the model is tuned on earlier years and tested once on a later year.
 
 ## Team
 
 | Member | Student ID | GitHub |
 | --- | --- | --- |
-| TODO | TODO | [`minhnguyen1210`](https://github.com/minhnguyen1210) |
-| TODO | 24127122 | [`CaoThien1402`](https://github.com/CaoThien1402) |
+| Nguyễn Hữu Gia Minh | 24127078 | [`minhnguyen1210`](https://github.com/minhnguyen1210) |
+| Cao Tiến Thiên | 24127122 | [`CaoThien1402`](https://github.com/CaoThien1402) |
 
 ## Question ownership & task breakdown
 
@@ -57,7 +62,20 @@ Each platform has six tables; Steam has three more.
 | `friends` | a player and their list of friends | Steam |
 | `private_steamids` | a Steam player for whom no review was collected (private profile or no review written; see notebook 01, section 1.4) | Steam |
 
-TODO (team): known limitations and biases, in our own words (see notebook 01, section 1.4).
+**Known limitations and biases** (details in notebook 01, section 1.4):
+
+- **Not a random sample of players.** PlayStation and Xbox players come from achievement leaderboards and Steam players
+  were reached through friend lists, so results describe achievement hunters and connected public profiles, not the
+  average player.
+- **Small behavioural sample.** Unlock histories exist for only about 5,000 players per platform (1 to 2 % of the
+  profiles).
+- **Collection artefacts.** A single helpful vote is stored as 0 and vote counts above 999 are cut; a review's `posted`
+  date can be the date of its last edit; Steam prices are store prices after any discount, with no list price; 55.3 % of
+  the Steam unlocks come in bulk (five or more in the same second).
+- **Gaps that are not random.** 54.2 % of the Steam libraries are empty and 41.9 % of the Steam players have no country
+  (mostly private profiles); 7,570 PlayStation and 830 Xbox game ids have no row in `games`.
+- **Snapshots.** Profiles, libraries and friend lists are a single snapshot from late 2024 to early 2025. Steam prices
+  cover 45 dates (28 November 2024 to 24 February 2025); PlayStation and Xbox prices only two or three dates.
 
 ### Related public work and how we differ
 
@@ -65,11 +83,24 @@ TODO (team): known limitations and biases, in our own words (see notebook 01, se
 | --- | --- |
 | GameStatsHub [`analysis/overview.ipynb`](https://github.com/Smipe-a/gamestatshub/blob/main/analysis/overview.ipynb) (dataset author) | games per platform and per release year, genres, top publishers/developers, achievements per game, top player countries |
 | GameStatsHub [`analysis/behavior.ipynb`](https://github.com/Smipe-a/gamestatshub/blob/main/analysis/behavior.ipynb) (dataset author) | 2024 activity by hour/weekday/month, detection of achievement manipulation, MAU/WAU, completion rates (Kruskal–Wallis + Dunn tests), share of never-launched games, purchases by region/year/genre, ARPU and LTV with GDP per capita |
-| Kaggle notebooks on this dataset | TODO: list them from the dataset's *Code* tab |
+| Public notebooks in the dataset's [*Code* tab](https://www.kaggle.com/datasets/artyomkruglov/gaming-profiles-2025-steam-playstation-xbox/code) (listed on 8 December 2026) | *2025 Gaming Profiles: A Regional Platform Analysis* and *2025 Gaming Profiles: Regional Platform Analysis*; *Gaming Platforms Analysis 2025: Player Behavior Se…*; *Analysis and classification of gaming platform* and *Categorical Model of Gaming Profiles*; *OLS Regression on Steam data*; *Cyber Guard*, *Cyber Guard - Copy* and *Cyber Guard - Gaming Anomaly Detection BI DSS*; *new 30k* |
 
 Q3 follows player–game pairs from their first achievement to a later unlock in the same game. It compares return rates across platforms by the number of achievements per game. The dataset author reports completion rates and overall activity (MAU/WAU).
 
-TODO: explain how Q1, Q2 and Q4 differ from the related public work.
+Q1 follows Steam prices over 45 dates around the 2024 Winter Sale (discount depth by game age and price tier, prices
+after the sale); the dataset author uses prices only as averages, for ARPU and LTV.
+
+Q2 compares PlayStation trophy grades with the share of players who unlock each trophy, inside each game, and explains
+why the pooled comparison reverses (Simpson's paradox); the dataset author measures completion rates and detects
+achievement manipulation, but does not relate grades to difficulty.
+
+Q4 predicts helpful votes on Steam reviews at posting time; neither notebook of the dataset author analyses the
+`reviews` table.
+
+The Kaggle notebooks compare platforms and regions, classify platforms or profiles, fit a regression on Steam data,
+detect anomalies, or describe player behaviour. None of them studies discounts around a Steam sale, trophy grades
+against unlock rates, returning to a game after the first achievement, or helpful votes on reviews. We do not reuse
+their code or questions.
 
 ## Questions
 
@@ -86,7 +117,30 @@ at least four.
 
 ## Key findings
 
-TODO
+1. **Steam discounts grow with game age (Q1).** 62.3 % of 77,495 games were discounted in the 2024 Winter Sale, by a
+   median of 50.5 %. In every price tier, games older than ten years were cut 26 to 38 percentage points more than
+   games younger than one year (95 % bootstrap intervals far from zero).
+2. **Prices came back after the sale (Q1).** 87.4 % of the games cost the same after the sale as before it. Most games
+   that first look more expensive were ending a discount; only 103 games (0.13 %) show a small rise that looks like a
+   real price increase.
+3. **Trophy grades track difficulty only inside a game (Q2).** Pooled over all games, the median Gold trophy (50.0 %
+   unlock rate) looks easier than the median Bronze (45.9 %). Inside a game, Gold is harder than Bronze in 83.7 % of
+   3,843 games (95 % interval 82.6 % to 84.9 %): Gold trophies sit in easier games, a case of Simpson's paradox.
+4. **About a third of players come back after a month (Q3).** 33.6 % on Steam, 33.5 % on PlayStation and 30.7 % on Xbox
+   record another achievement in the same game 30 days or more after their first one. Game size matters more than the
+   platform: the rate rises by 7 to 16 points from small to large games, and with the same mix of game sizes Xbox stays
+   about 2.3 points below Steam while Steam and PlayStation are level.
+5. **Who writes a review predicts its helpful votes (Q4).** On 2023 reviews, gradient boosting reaches an average
+   precision of 0.662 against 0.329 for a constant score. The author's number of earlier reviews matters most: 14.3 %
+   of the reviews by first-time authors get at least two votes, against 70.1 % for authors with 100 or more earlier
+   reviews. The model is much weaker for new authors (0.369).
+
+**Most surprising: finding 2.** Our exploration suggested that Steam prices do not always come back after a sale
+(7.7 % of the games cost more on 24 February than on 18 December, notebook 01, section 2.4), and comparing median
+prices before and after the sale even gave 11.7 %. Checking the dates showed that almost all of these games were coming
+back from a discount: 5,397 of the 9,105 had already been sold at the new price before the sale, and 3,152 of the other
+3,708 jump on 3 January, the first date after it. Only 103 games (0.13 %) look like a real price increase, and the
+conclusion holds under both definitions of the pre-sale price (notebook `02_analysis_q1`, sections 7.3 and 7.4).
 
 ## How to run
 
@@ -145,7 +199,7 @@ The internal working agreement and the phase plan are written in Vietnamese for 
 - [`CONTRIBUTING.md`](CONTRIBUTING.md): Git workflow, commit conventions, review checklist.
 - [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md): phases, task breakdown and checklists derived from the brief.
 - [`docs/DECISIONS.md`](docs/DECISIONS.md): log of decisions shared by both members (cleaning rules, thresholds, scope).
-- [`docs/QUESTIONS.md`](docs/QUESTIONS.md): candidate research questions with feasibility evidence from the dataset (not final).
+- [`docs/QUESTIONS.md`](docs/QUESTIONS.md): the candidate questions and the feasibility evidence behind the four chosen ones (`DECISIONS.md` #16).
 
 In short: every change reaches `main` through a pull request reviewed by the other member, each member commits
 the work they own, and no data files are committed.
