@@ -85,14 +85,16 @@ Each platform has six tables; Steam has three more.
 | GameStatsHub [`analysis/behavior.ipynb`](https://github.com/Smipe-a/gamestatshub/blob/main/analysis/behavior.ipynb) (dataset author) | 2024 activity by hour/weekday/month, detection of achievement manipulation, MAU/WAU, completion rates (Kruskal–Wallis + Dunn tests), share of never-launched games, purchases by region/year/genre, ARPU and LTV with GDP per capita |
 | Public notebooks in the dataset's [*Code* tab](https://www.kaggle.com/datasets/artyomkruglov/gaming-profiles-2025-steam-playstation-xbox/code) (listed on 8 December 2026) | *2025 Gaming Profiles: A Regional Platform Analysis* and *2025 Gaming Profiles: Regional Platform Analysis*; *Gaming Platforms Analysis 2025: Player Behavior Se…*; *Analysis and classification of gaming platform* and *Categorical Model of Gaming Profiles*; *OLS Regression on Steam data*; *Cyber Guard*, *Cyber Guard - Copy* and *Cyber Guard - Gaming Anomaly Detection BI DSS*; *new 30k* |
 
-Q3 follows player–game pairs from their first achievement to a later unlock in the same game. It compares return rates across platforms by the number of achievements per game. The dataset author reports completion rates and overall activity (MAU/WAU).
-
 Q1 follows Steam prices over 45 dates around the 2024 Winter Sale (discount depth by game age and price tier, prices
 after the sale); the dataset author uses prices only as averages, for ARPU and LTV.
 
 Q2 compares PlayStation trophy grades with the share of players who unlock each trophy, inside each game, and explains
 why the pooled comparison reverses (Simpson's paradox); the dataset author measures completion rates and detects
 achievement manipulation, but does not relate grades to difficulty.
+
+Q3 follows player–game pairs from their first achievement to a later unlock in the same game and compares return rates
+across platforms by the number of achievements per game; the dataset author reports completion rates and overall
+activity (MAU/WAU), not whether players come back to a game.
 
 Q4 predicts helpful votes on Steam reviews at posting time; neither notebook of the dataset author analyses the
 `reviews` table.
