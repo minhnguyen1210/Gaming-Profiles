@@ -2,8 +2,7 @@
 
 Final project for **CSC17104 – Programming for Data Science** (Faculty of Information Technology,
 University of Science, VNU-HCM). We carry out a complete data science workflow on the Kaggle dataset
-*Gaming Profiles 2025 (Steam, PlayStation, Xbox)*. The project brief is in
-[`docs/CSC17104_2026_Final_Project.pdf`](docs/CSC17104_2026_Final_Project.pdf).
+*Gaming Profiles 2025 (Steam, PlayStation, Xbox)*.
 
 The dataset links store catalogues, prices, achievement histories and reviews of Steam, PlayStation and Xbox in 21
 tables. We use it to answer four questions: how deep the 2024 Steam Winter Sale discounts were and whether prices came
@@ -21,7 +20,7 @@ checked under other reasonable choices; the model is tuned on earlier years and 
 
 ## Question ownership & task breakdown
 
-Each member owns two questions (spec 3.3); at least one question uses a machine learning model.
+Each member owns two questions (course brief, section 3.3); at least one question uses a machine learning model.
 
 | Task | Owner | Notebook |
 | --- | --- | --- |
@@ -42,25 +41,29 @@ Each member owns two questions (spec 3.3); at least one question uses a machine 
 | **Name** | Gaming Profiles 2025 (Steam, PlayStation, Xbox) |
 | **Source** | Kaggle: <https://www.kaggle.com/datasets/artyomkruglov/gaming-profiles-2025-steam-playstation-xbox> |
 | **Author** | Artyom Kruglov; built by his GameStatsHub project: <https://github.com/Smipe-a/gamestatshub> |
-| **Published** | Version 1, last updated 2025-02-25 (the download script is pinned to this version) |
+| **Published** | Version 1, last updated 2025-02-25 (the download command in *How to run* pins this version) |
 | **License** | CC0: Public Domain |
-| **Collection method** | Web scraping and public APIs: Steam + Steam Web API (Steam games and users), Exophase (PlayStation and Xbox player rankings and history), TrueAchievements (Xbox games), TrueTrophies (PlayStation games), PSPrices (daily PlayStation and Xbox prices) |
-| **Temporal coverage** | 2008-09-12 to 2025-01-12 according to the GameStatsHub README; price snapshots run until 2025-02-25 |
-| **Size** | 4.0 GB (4,034,016,221 bytes), 21 CSV files |
+| **Collection method** | Web scraping and public APIs: Steam + Steam Web API (Steam games and users), Exophase (PlayStation and Xbox player rankings and history), TrueAchievements (Xbox games), TrueTrophies (PlayStation games), PSPrices (PlayStation and Xbox prices) |
+| **Temporal coverage** | Achievement unlocks 2008-09-12 to 2024-12-29; reviews 2010-10-15 to 2025-01-09; Steam prices every two days from 2024-11-28 to 2025-02-24, PlayStation and Xbox prices 2025-02-22 to 2025-02-25 (notebook 01, section 2.4) |
+| **Size** | 4.0 GB (4,034,016,221 bytes), 21 CSV files, about 56.4 million rows |
 
-Each platform has six tables; Steam has three more.
+Each platform has six tables; Steam has three more. Row counts are those of version 1 (notebook 01, section 2.2).
 
-| Table | One row is | Platforms |
-| --- | --- | --- |
-| `games` | a game (title, developers, publishers, genres, supported languages, release date) | all |
-| `achievements` | an achievement / trophy of a game | all |
-| `players` | a player profile | all |
-| `history` | one achievement unlocked by one player, with timestamp | all |
-| `purchased_games` | a player and the list of game ids in their library | all |
-| `prices` | the price of a game on one date (USD, EUR, GBP, JPY, RUB) | all |
-| `reviews` | a user review of a game | Steam |
-| `friends` | a player and their list of friends | Steam |
-| `private_steamids` | a Steam player for whom no review was collected (private profile or no review written; see notebook 01, section 1.4) | Steam |
+| Table | One row is | Steam | PlayStation | Xbox |
+| --- | --- | ---: | ---: | ---: |
+| `games` | a game (title, developers, publishers, genres, supported languages, release date) | 98,248 | 23,151 | 10,489 |
+| `achievements` | an achievement / trophy of a game | 1,939,027 | 846,563 | 351,111 |
+| `players` | a player profile | 424,683 | 356,600 | 274,450 |
+| `history` | one achievement unlocked by one player, with timestamp | 10,693,879 | 19,510,083 | 15,275,900 |
+| `purchased_games` | a player and the list of game ids in their library | 102,548 | 46,582 | 46,466 |
+| `prices` | the price of a game on one date (USD, EUR, GBP, JPY, RUB) | 4,414,273 | 62,816 | 22,638 |
+| `reviews` | a user review of a game, with its helpful and funny votes | 1,204,534 | – | – |
+| `friends` | a player and their list of friends | 424,683 | – | – |
+| `private_steamids` | a Steam player for whom no review was collected (private profile or no review written; see notebook 01, section 1.4) | 227,963 | – | – |
+
+**Why this dataset.** It records observed behaviour (time-stamped achievements, real store prices, real reviews) rather
+than survey answers, covers three platforms with one table structure, and is real, imperfect data with known collection
+artefacts, released under CC0 and traceable to its collection code (notebook 01, section 1.5).
 
 **Known limitations and biases** (details in notebook 01, section 1.4):
 
@@ -115,7 +118,19 @@ their code or questions.
 
 Depth criteria: D1 combining data, D2 reshaping & time, D3 derived variables, D4 controlling for a confounder,
 D5 quantifying uncertainty, D6 robustness check. Each non-ML question uses at least two; together they cover
-at least four.
+all six. Q4 is the machine learning question: instead of D1–D6 it meets the six ML requirements of the brief
+(prediction-time features and excluded leakage columns, time-based split, two models and a baseline in a scikit-learn
+`Pipeline`, cross-validated tuning with one test evaluation, error analysis, interpretation).
+
+**Why these questions** (section 2 of each notebook):
+
+- **Q1:** buyers want to know whether waiting for a sale pays off and whether buying right after it costs more;
+  developers can compare their discount with games of the same age and price.
+- **Q2:** developers assign a grade to every trophy, and trophy hunters use the grade to judge effort; the question is
+  also a real case of Simpson's paradox.
+- **Q3:** developers decide how much content to offer after the first hours of play, and platforms could time reminders
+  by when players stop coming back.
+- **Q4:** a review site has to rank new reviews before anyone has voted; a good score lets buyers see useful reviews first.
 
 ## Key findings
 
@@ -146,7 +161,8 @@ conclusion holds under both definitions of the pre-sale price (notebook `02_anal
 
 ## How to run
 
-Requirements: conda (Miniconda or Miniforge), about 5 GB of free disk space, and a bash shell (Git Bash on Windows).
+Requirements: conda (Miniconda or Miniforge), about 5 GB of free disk space and an internet connection for the
+download. All commands below are run from the project root.
 
 ### 1. Create the environment
 
@@ -168,21 +184,26 @@ or accept the Terms of Service with the `conda tos accept ...` commands printed 
 
 ### 2. Download the data (~4 GB, not committed)
 
-**Option A — script (recommended).** Run from the repo root with `gaming-ds` active; on Windows, use Git Bash.
-No Kaggle account is needed: the Kaggle CLI prints an "Authentication required" notice and then downloads
-the public dataset anonymously.
+**Option A — Kaggle CLI (recommended).** Run from the project root with `gaming-ds` active. No Kaggle account is
+needed: the CLI prints an "Authentication required" notice and then downloads the public dataset anonymously.
 
 ```bash
-bash scripts/download_data.sh           # skipped if all 21 files are already in data/raw/
-bash scripts/download_data.sh --force   # download again
+kaggle datasets download artyomkruglov/gaming-profiles-2025-steam-playstation-xbox/1 -p data/raw --unzip
 ```
 
-The script downloads version 1 of the dataset and checks that all 21 files are in place.
+The `/1` pins version 1 of the dataset, the version we analysed.
 
 **Option B — manual.** On the Kaggle page, make sure *Version 1* is selected, click *Download* and unzip the
 archive, then move the `steam/`, `playstation/` and `xbox/` folders into `data/raw/`.
 
-Either way the files must end up as `data/raw/<platform>/<table>.csv`, e.g. `data/raw/steam/history.csv`.
+Either way the 21 files must end up as `data/raw/<platform>/<table>.csv`, e.g. `data/raw/steam/history.csv`:
+six tables (`games`, `achievements`, `players`, `history`, `purchased_games`, `prices`) for each of `steam`,
+`playstation` and `xbox`, plus `reviews`, `friends` and `private_steamids` for Steam. To check that every file is in
+place (it prints `21 of 21 files present`):
+
+```bash
+python -c "from src.config import RAW_DIR, TABLES; n = sum((RAW_DIR / p / f'{t}.csv').exists() for p in TABLES for t in TABLES[p]); print(n, 'of 21 files present')"
+```
 
 ### 3. Run the notebooks in order
 
@@ -190,21 +211,19 @@ Either way the files must end up as `data/raw/<platform>/<table>.csv`, e.g. `dat
 → `04_summary_reflection`
 
 Use the `gaming-ds` environment as the kernel: in VS Code, pick the `gaming-ds` interpreter; with JupyterLab,
-run `jupyter lab` from a terminal where `gaming-ds` is active.
+run `jupyter lab` from a terminal where `gaming-ds` is active. Run each notebook from top to bottom
+(*Restart & Run All*); every path comes from `src/config.py`, so nothing needs to be edited.
 
-Intermediate tables are written to `data/processed/` (not committed).
+The order matters: notebook 01 writes `history_player_game.parquet` (used by Q3) and `steam_review_features.parquet`
+(used by Q4) to `data/processed/`. Q2 and Q3 also save a small cache there on their first run, so later runs are
+faster. A full run takes roughly 10 to 15 minutes on a laptop, most of it in notebook 01, which reads the 4 GB of raw
+files. Each figure is also saved as a PNG file in the folder set by `FIG_DIR` in `src/config.py`, which the notebooks
+create when they run.
 
 ## Team workflow
 
-The internal working agreement and the phase plan are written in Vietnamese for the two team members:
-
-- [`CONTRIBUTING.md`](CONTRIBUTING.md): Git workflow, commit conventions, review checklist.
-- [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md): phases, task breakdown and checklists derived from the brief.
-- [`docs/DECISIONS.md`](docs/DECISIONS.md): log of decisions shared by both members (cleaning rules, thresholds, scope).
-- [`docs/QUESTIONS.md`](docs/QUESTIONS.md): the candidate questions and the feasibility evidence behind the four chosen ones (`DECISIONS.md` #16).
-
-In short: every change reaches `main` through a pull request reviewed by the other member, each member commits
-the work they own, and no data files are committed.
+Each member committed the work they own, and every change reached the main branch through a pull request on GitHub
+(<https://github.com/minhnguyen1210/Gaming-Profiles>). No data file is committed.
 
 ## Repository structure
 
@@ -212,19 +231,11 @@ the work they own, and no data files are committed.
 .
 ├── README.md
 ├── environment.yml              # conda env "gaming-ds"
-├── LLM_USAGE.md                 # required by the course brief (section 6)
-├── CONTRIBUTING.md              # team working agreement (Vietnamese)
-├── slides.pdf                   # presentation (added in phase 6)
-├── .github/                     # pull request and issue templates
-├── .githooks/commit-msg         # commit message check (see CONTRIBUTING.md)
+├── LLM_USAGE.md                 # use of LLM tools (course brief, section 6)
+├── slides.pdf                   # presentation (17 slides)
 ├── data/
-│   ├── raw/                     # downloaded dataset, data/raw/<platform>/<table>.csv (not tracked)
-│   └── processed/               # intermediate tables (not tracked)
-├── docs/
-│   ├── CSC17104_2026_Final_Project.pdf   # project brief
-│   ├── PROJECT_PLAN.md          # phase plan and task breakdown (Vietnamese)
-│   ├── DECISIONS.md             # decision log (Vietnamese)
-│   └── QUESTIONS.md             # candidate questions and evidence (Vietnamese)
+│   ├── raw/                     # downloaded dataset, data/raw/<platform>/<table>.csv (not included)
+│   └── processed/               # intermediate tables written by the notebooks (not included)
 ├── notebooks/
 │   ├── 01_collection_exploration.ipynb
 │   ├── 02_analysis_q1.ipynb
@@ -232,10 +243,6 @@ the work they own, and no data files are committed.
 │   ├── 02_analysis_q3.ipynb
 │   ├── 03_ml_question.ipynb
 │   └── 04_summary_reflection.ipynb
-├── reports/
-│   └── figures/                 # exported plots
-├── scripts/
-│   └── download_data.sh         # fetch the dataset into data/raw/
 └── src/
     ├── __init__.py
     ├── config.py                # paths, platforms, table names, RANDOM_STATE

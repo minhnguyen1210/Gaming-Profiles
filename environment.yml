@@ -32,4 +32,4 @@ dependencies:
   - nbdime=4.0.4          # readable diffs and merges of .ipynb files in Git
 
   # Data download
-  - kaggle=2.2.5          # Kaggle CLI used by scripts/download_data.sh
+  - kaggle=2.2.5          # Kaggle CLI used to download the dataset (see README)
