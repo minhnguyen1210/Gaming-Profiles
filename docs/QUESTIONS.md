@@ -4,10 +4,10 @@
 > Tài liệu này lưu các đề xuất và số liệu khảo sát ban đầu. Xem [`README.md`](../README.md) và
 > [`PROJECT_PLAN.md`](PROJECT_PLAN.md) để theo dõi câu hỏi và tiến độ triển khai.
 >
-> **Nguồn gốc:** bộ câu đầu tiên được gợi ý khi brainstorm với Claude Code (2026-11-01). Ngày 2026-11-20, Claude Code
-> rà soát lại bộ câu đó trên dữ liệu thật, thử thêm 6 hướng mới, rồi đề xuất bộ 4 câu dưới đây (thay câu Q2 cũ, sửa
-> Q1, Q3, Q4). Cả hai lần phải ghi trong [`LLM_USAGE.md`](../LLM_USAGE.md). Đề chỉ cho dùng AI như gia sư (mục 6): phần
-> phân tích, kết luận và câu trả lời phải do nhóm tự làm, và mỗi người phải giải thích được vì sao chọn câu của mình.
+> **Nguồn gốc:** [`LLM_USAGE.md`](../LLM_USAGE.md) ghi hai lần dùng Claude Code để khảo sát câu hỏi ứng viên.
+> Ngày 2026-11-01, công cụ gợi ý bộ câu ban đầu. Ngày 2026-11-20, công cụ kiểm tra tính khả thi trên dữ liệu,
+> thử thêm sáu hướng và đề xuất bộ bốn câu dưới đây. Nhóm chốt câu hỏi và người phụ trách trong `DECISIONS.md` #16.
+> Theo [`CONTRIBUTING.md`](../CONTRIBUTING.md), nhóm tự viết phần phân tích, kết luận và câu trả lời.
 >
 > **Về số liệu trong file này:** đo trên dataset phiên bản 1 (ngày 2026-11-01 và 2026-11-20), chỉ để chứng minh **dữ liệu
 > đủ để trả lời** và chỉ ra **rủi ro phải xử lý**. Đây **không phải** kết quả phân tích; nhóm phải tự đo lại trong notebook.

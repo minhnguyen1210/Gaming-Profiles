@@ -143,10 +143,10 @@ all six. Q4 is the machine learning question: instead of D1–D6 it meets the si
 3. **Trophy grades track difficulty only inside a game (Q2).** Pooled over all games, the median Gold trophy (50.0 %
    unlock rate) looks easier than the median Bronze (45.9 %). Inside a game, Gold is harder than Bronze in 83.7 % of
    3,843 games (95 % interval 82.6 % to 84.9 %): Gold trophies sit in easier games, a case of Simpson's paradox.
-4. **About a third of players come back after a month (Q3).** 33.6 % on Steam, 33.5 % on PlayStation and 30.7 % on Xbox
-   record another achievement in the same game 30 days or more after their first one. Game size matters more than the
-   platform: the rate rises by 7 to 16 points from small to large games, and with the same mix of game sizes Xbox stays
-   about 2.3 points below Steam while Steam and PlayStation are level.
+4. **About a third of eligible player–game pairs record another unlock after 30 days (Q3).** An unlock at least 30 days
+   after the first was observed for 33.6 % of eligible pairs on Steam, 33.5 % on PlayStation and 30.7 % on Xbox. The rate
+   rises by 7 to 16 percentage points from small to large games. At day 30, after standardizing to the same mix of game
+   sizes, Xbox is 2.3 percentage points below Steam, while Steam and PlayStation have similar rates.
 5. **Who writes a review predicts its helpful votes (Q4).** On 2023 reviews, gradient boosting reaches an average
    precision of 0.662 against 0.329 for a constant score. The author's number of earlier reviews matters most: 14.3 %
    of the reviews by first-time authors get at least two votes, against 70.1 % for authors with 100 or more earlier

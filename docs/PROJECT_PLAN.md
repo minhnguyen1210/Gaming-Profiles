@@ -203,7 +203,9 @@ kernel sạch không lỗi ngày 2026-12-08). Kết quả chính: test AP 0,662 
 ### Phase 5 — Tổng kết & reflection (3.5) → notebook 04 + README
 
 Trạng thái: xong (A: phần Q1, Q4 ở PR #16; B: phần Q2, Q3 ở PR #17). Notebook 04 và README không còn TODO.
-Việc dùng LLM khi soạn phần này phải ghi trong `LLM_USAGE.md`.
+Ở phase này, LLM chỉ dùng để hỏi về khái niệm, hàm thư viện hoặc lỗi theo mục 1 của
+[`CONTRIBUTING.md`](../CONTRIBUTING.md). Nhóm tự viết phần tổng kết, câu trả lời, kết luận và reflection.
+Ghi từng lần dùng đáng kể vào [`LLM_USAGE.md`](../LLM_USAGE.md).
 
 - [x] **Key findings:** 3–5 phát hiện quan trọng nhất, nêu bật phát hiện bất ngờ nhất (làm chung).
       (5 phát hiện; bất ngờ nhất: giá Steam quay về sau Winter Sale, chỉ 0,13 % game tăng giá thật — Q1)
