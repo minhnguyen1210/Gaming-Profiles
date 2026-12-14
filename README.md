@@ -232,7 +232,7 @@ Each member committed the work they own, and every change reached the main branc
 ├── README.md
 ├── environment.yml              # conda env "gaming-ds"
 ├── LLM_USAGE.md                 # use of LLM tools (course brief, section 6)
-├── slides.pdf                   # presentation (17 slides)
+├── slides.pdf                   # presentation (20 slides)
 ├── data/
 │   ├── raw/                     # downloaded dataset, data/raw/<platform>/<table>.csv (not included)
 │   └── processed/               # intermediate tables written by the notebooks (not included)
